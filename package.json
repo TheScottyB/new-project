@@ -1,16 +1,54 @@
 {
-  "name": "new-project",
+  "name": "chrome-profile-manager",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "description": "A CLI tool for managing Chrome profiles for automation testing with Puppeteer on macOS",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "chrome-profile": "./dist/cli.js"
   },
-  "keywords": [],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "cli": "node ./dist/cli.js",
+    "profile:clone": "node ./dist/cli.js clone",
+    "profile:refresh": "node ./dist/cli.js refresh",
+    "profile:cleanup": "node ./dist/cli.js cleanup",
+    "profile:launch": "node ./dist/cli.js launch",
+    "test": "mocha --timeout 10000"
+  },
+  "keywords": [
+    "chrome",
+    "profile",
+    "automation",
+    "puppeteer",
+    "cli",
+    "macos",
+    "testing",
+    "browser",
+    "selenium",
+    "web-automation"
+  ],
   "author": "",
   "license": "ISC",
   "packageManager": "pnpm@10.14.0",
   "volta": {
     "node": "22.18.0"
+  },
+  "dependencies": {
+    "commander": "^14.0.0",
+    "fs-extra": "^11.3.0",
+    "inquirer": "^12.9.0",
+    "puppeteer": "^24.15.0"
+  },
+  "devDependencies": {
+    "@types/chai": "^5.2.2",
+    "@types/fs-extra": "^11.0.4",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^24.1.0",
+    "@types/puppeteer": "^7.0.4",
+    "chai": "^5.2.1",
+    "mocha": "^11.7.1",
+    "typescript": "^5.9.2"
   }
 }

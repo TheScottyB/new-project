@@ -1,0 +1,8 @@
+{
+  "timeout": 30000,
+  "recursive": true,
+  "spec": "test/**/*.test.js",
+  "reporter": "spec",
+  "colors": true,
+  "exit": true
+}
